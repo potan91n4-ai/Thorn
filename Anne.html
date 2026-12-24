@@ -1,0 +1,936 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pasko Para Kay Anne — A Letter from Iligan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --parol-glow: #f5b95b;
+      --parol-crimson: #c94a38;
+      --sky-top: #140f1d;
+      --sky-mid: #1c192b;
+      --sky-low: #0b111c;
+    }
+
+    html, body {
+      min-height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(245, 185, 91, 0.14) 0%, transparent 52%),
+        linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 48%, var(--sky-low) 100%);
+      color: #f9f3e7;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    /* Ambient drifting lantern embers & soft snow */
+    #ember-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Glowing CSS Star Parol */
+    .parol-wrap {
+      animation: parolSway 6.5s ease-in-out infinite;
+      transform-origin: top center;
+    }
+    @keyframes parolSway {
+      0%, 100% { transform: rotate(-2.2deg); }
+      50% { transform: rotate(2.2deg); }
+    }
+    .parol-core {
+      filter: drop-shadow(0 0 26px rgba(245, 185, 91, 0.45)) drop-shadow(0 0 58px rgba(201, 74, 56, 0.25));
+    }
+    .parol-point {
+      clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    }
+    .parol-tail {
+      animation: tailShimmer 3.2s ease-in-out infinite;
+    }
+    @keyframes tailShimmer {
+      0%, 100% { opacity: 0.55; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(4px); }
+    }
+
+    /* Editorial letter sheet */
+    .editorial-sheet {
+      background:
+        radial-gradient(circle at 88% 8%, rgba(245, 185, 91, 0.16), transparent 38%),
+        radial-gradient(circle at 12% 92%, rgba(158, 53, 40, 0.06), transparent 42%),
+        linear-gradient(180deg, #fffaf1 0%, #f6ebd7 100%);
+      color: #1f1b18;
+      box-shadow:
+        0 34px 90px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(245, 185, 91, 0.35),
+        inset 0 0 40px rgba(197, 155, 72, 0.08);
+    }
+    .editorial-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 1px solid rgba(197, 155, 72, 0.32);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    /* Decorative corner flourish */
+    .corner-star {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      color: rgba(158, 53, 40, 0.45);
+      font-size: 14px;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Interactive Christmas Gift Box */
+    .gift-scene {
+      perspective: 1100px;
+    }
+    .gift-box-btn {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 0 38px rgba(245, 185, 91, 0.22));
+    }
+    .gift-box-btn:hover {
+      transform: translateY(-6px) scale(1.03);
+      filter: drop-shadow(0 0 48px rgba(245, 185, 91, 0.38));
+    }
+
+    /* Interactive Christmas Gift Box */
+    .gift-scene {
+      perspective: 1100px;
+    }
+    .gift-box-btn {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gift-box-btn:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+    .gift-lid {
+      transform-origin: center bottom;
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease 0.22s;
+    }
+    .gift-opened .gift-lid {
+      transform: translateY(-115px) rotate(-18deg) scale(1.06);
+      opacity: 0;
+    }
+    .gift-base {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease 0.28s;
+    }
+    .gift-opened .gift-base {
+      transform: translateY(34px) scale(0.92);
+      opacity: 0;
+    }
+    .gift-bow {
+      animation: bowFloat 3.4s ease-in-out infinite;
+    }
+    @keyframes bowFloat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .gift-burst-particle {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 60;
+      animation: burstOut 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes burstOut {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+    }
+
+    /* Smooth reveal for the editorial letter */
+    .letter-stage-reveal {
+      opacity: 0;
+      transform: translateY(26px) scale(0.985);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .letter-stage-reveal.is-revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Drop cap for editorial feel */
+    .drop-cap::first-letter {
+      float: left;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 3.6rem;
+      line-height: 0.85;
+      padding-top: 0.22rem;
+      padding-right: 0.65rem;
+      color: #9e3528;
+      font-weight: 600;
+    }
+
+    /* Recipient clean mode hides chrome */
+    body.recipient-mode .chrome-ui {
+      display: none !important;
+    }
+
+    /* Print / PDF output */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #1f1b18 !important;
+      }
+      #ember-canvas,
+      .chrome-ui,
+      #drawer-backdrop,
+      #customize-drawer,
+      #toast {
+        display: none !important;
+      }
+      main {
+        padding: 0 !important;
+      }
+      .editorial-sheet {
+        box-shadow: none !important;
+        border: 1px solid #dfd2ba !important;
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col selection:bg-amber-400/30 selection:text-amber-100">
+  <!-- Drifting Lantern Embers & Snow -->
+  <canvas id="ember-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Editorial Bar -->
+  <header class="chrome-ui relative z-10 w-full border-b border-amber-200/15 bg-black/20 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex h-2.5 w-2.5 rounded-full bg-amber-400 shadow-[0_0_12px_#f5b95b]"></span>
+        <span class="text-xs uppercase tracking-[0.22em] text-amber-200/90 font-medium">
+          Simbang Gabi Edition • Iligan City
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="recipient-mode-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-full text-xs sm:text-sm bg-white/10 hover:bg-white/15 border border-amber-200/25 text-amber-100 transition cursor-pointer"
+        >
+          Recipient View
+        </button>
+        <button
+          id="open-drawer-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-full text-xs sm:text-sm bg-amber-400 text-stone-950 font-medium hover:bg-amber-300 transition cursor-pointer"
+        >
+          Customize &amp; Share
+        </button>
+        <button
+          id="print-btn"
+          type="button"
+          class="hidden sm:inline-flex px-3.5 py-2 rounded-full text-xs sm:text-sm bg-white/5 hover:bg-white/10 border border-white/15 text-stone-200 transition cursor-pointer"
+        >
+          Print / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Exit Recipient Mode Pill (only visible in recipient-mode) -->
+  <button
+    id="exit-recipient-btn"
+    type="button"
+    class="hidden fixed bottom-5 right-5 z-40 px-4 py-2.5 rounded-full bg-stone-950/85 hover:bg-stone-900 border border-amber-300/35 text-amber-100 text-xs uppercase tracking-[0.18em] backdrop-blur-md shadow-xl cursor-pointer"
+  >
+    Exit Recipient View
+  </button>
+
+  <!-- Interactive Christmas Gift Opening Stage -->
+  <section
+    id="gift-stage"
+    class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-12 text-center gift-scene"
+  >
+    <p class="text-[11px] uppercase tracking-[0.28em] text-amber-300/85 mb-2">
+      Bisperas ng Pasko • Iligan City
+    </p>
+    <h1 class="font-serif italic text-3xl sm:text-5xl text-amber-100 mb-3">
+      A little gift for <span id="gift-recipient">Anne</span>
+    </h1>
+    <p class="text-sm text-stone-300/80 max-w-sm mb-10">
+      Tap the ribbon to unwrap something I've been keeping quiet in my heart this Christmas.
+    </p>
+
+    <button
+      id="open-gift-btn"
+      type="button"
+      aria-label="Open Christmas gift"
+      class="gift-box-btn relative flex flex-col items-center cursor-pointer focus:outline-none group"
+    >
+      <!-- Glow underneath -->
+      <div class="absolute -bottom-4 w-48 h-8 rounded-full bg-amber-400/20 blur-xl pointer-events-none"></div>
+
+      <!-- Gift Lid -->
+      <div class="gift-lid relative z-20 w-52 sm:w-60 h-14 rounded-xl bg-gradient-to-b from-[#d95341] to-[#9f2c22] border border-amber-200/35 shadow-2xl flex items-center justify-center">
+        <!-- Vertical Gold Ribbon on Lid -->
+        <div class="w-7 h-full bg-gradient-to-r from-amber-300 via-amber-100 to-amber-400 shadow-inner"></div>
+        <!-- Bow Loops -->
+        <div class="gift-bow absolute -top-8 flex items-end justify-center gap-0.5">
+          <span class="w-9 h-7 rounded-full border-4 border-amber-300 bg-amber-200/20 -rotate-25 translate-x-1"></span>
+          <span class="w-4 h-4 rounded-full bg-amber-200 border border-amber-400 z-10 -mb-0.5 shadow"></span>
+          <span class="w-9 h-7 rounded-full border-4 border-amber-300 bg-amber-200/20 rotate-25 -translate-x-1"></span>
+        </div>
+      </div>
+
+      <!-- Gift Box Base -->
+      <div class="gift-base relative z-10 -mt-1 w-44 sm:w-52 h-36 rounded-b-2xl bg-gradient-to-b from-[#b8382c] to-[#7c1d18] border-x border-b border-amber-200/25 shadow-[0_25px_55px_rgba(0,0,0,0.65)] flex items-center justify-center overflow-hidden">
+        <!-- Vertical Gold Ribbon -->
+        <div class="absolute inset-y-0 w-7 bg-gradient-to-r from-amber-300 via-amber-100 to-amber-400"></div>
+        <!-- Horizontal Gold Ribbon -->
+        <div class="absolute inset-x-0 h-7 bg-gradient-to-b from-amber-200 via-amber-300 to-amber-500/95 shadow"></div>
+        <!-- Center Tag -->
+        <span class="relative z-10 px-3 py-1 rounded-full bg-[#fdf8ef] text-[#7c1d18] font-serif italic text-sm font-semibold shadow-md border border-amber-300/60">
+          For <span id="gift-tag-name">Anne</span>
+        </span>
+      </div>
+    </button>
+
+    <span class="mt-8 text-xs uppercase tracking-[0.22em] text-amber-200/75 animate-pulse">
+      Tap the gift to open
+    </span>
+  </section>
+
+  <!-- Main Editorial Layout (Revealed after opening gift) -->
+  <main
+    id="letter-main"
+    class="letter-stage-reveal hidden relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start"
+  >
+    <!-- Left Rail: Glowing CSS Star Parol & Pasko Context -->
+    <aside class="lg:col-span-4 flex flex-col items-center text-center lg:sticky lg:top-8">
+      <div class="parol-wrap flex flex-col items-center select-none" aria-hidden="true">
+        <!-- Cord -->
+        <div class="w-0.5 h-8 bg-gradient-to-b from-amber-200/20 to-amber-300/75"></div>
+        <!-- Star Parol -->
+        <div class="parol-core relative w-40 h-40 flex items-center justify-center">
+          <!-- Top point -->
+          <div class="parol-point absolute -top-5 w-12 h-14 bg-gradient-to-b from-amber-200 via-amber-400 to-rose-600/90"></div>
+          <!-- Bottom point -->
+          <div class="parol-point rotate-180 absolute -bottom-5 w-12 h-14 bg-gradient-to-b from-amber-200 via-amber-400 to-rose-600/90"></div>
+          <!-- Left point -->
+          <div class="parol-point -rotate-90 absolute -left-5 w-12 h-14 bg-gradient-to-b from-amber-200 via-amber-400 to-rose-600/90"></div>
+          <!-- Right point -->
+          <div class="parol-point rotate-90 absolute -right-5 w-12 h-14 bg-gradient-to-b from-amber-200 via-amber-400 to-rose-600/90"></div>
+          <!-- Lantern body -->
+          <div class="relative z-10 w-24 h-24 rotate-45 rounded-xl bg-gradient-to-br from-amber-100 via-amber-300 to-rose-500 border-2 border-amber-100/80 flex items-center justify-center shadow-inner">
+            <span class="-rotate-45 font-serif italic text-stone-900 text-2xl font-semibold">Pasko</span>
+          </div>
+        </div>
+        <!-- Ribbons / Tails -->
+        <div class="parol-tail flex items-start gap-2.5 mt-5">
+          <span class="w-1.5 h-16 rounded-full bg-gradient-to-b from-rose-500/90 to-transparent"></span>
+          <span class="w-1.5 h-24 rounded-full bg-gradient-to-b from-amber-300/95 to-transparent"></span>
+          <span class="w-1.5 h-16 rounded-full bg-gradient-to-b from-rose-500/90 to-transparent"></span>
+        </div>
+      </div>
+
+      <div class="mt-6 space-y-2 max-w-xs">
+        <p class="text-[11px] uppercase tracking-[0.26em] text-amber-300/80">Bisperas ng Pasko</p>
+        <p id="rail-location" class="font-serif italic text-xl text-amber-100/90">
+          Iligan City, Happy Christmas
+        </p>
+      </div>
+    </aside>
+
+    <!-- Right Column: Editorial Letter Sheet -->
+    <article class="lg:col-span-8 w-full">
+      <div class="editorial-sheet rounded-[28px] px-6 py-9 sm:px-12 sm:py-14 relative overflow-hidden">
+        <!-- Gold Corner Stars -->
+        <span class="corner-star top-5 left-5" aria-hidden="true">✦</span>
+        <span class="corner-star top-5 right-5" aria-hidden="true">✦</span>
+        <span class="corner-star bottom-5 left-5" aria-hidden="true">✦</span>
+        <span class="corner-star bottom-5 right-5" aria-hidden="true">✦</span>
+
+        <!-- Top Editorial Masthead -->
+        <div class="flex flex-wrap items-center justify-end gap-2 pb-5 mb-7 border-b border-stone-300/80">
+          <time id="letter-date" class="font-serif italic text-lg text-stone-600">
+            December 25, 2026
+          </time>
+        </div>
+
+        <!-- Headline & Greeting -->
+        <p class="text-xs uppercase tracking-[0.22em] text-[#9e3528] font-semibold mb-2">
+          For <span id="meta-recipient">Anne</span>
+        </p>
+        <h1 id="letter-greeting" class="font-serif text-4xl sm:text-5xl font-medium text-stone-900 leading-tight mb-8">
+          Anne, while the parols are still glowing,
+        </h1>
+
+        <!-- Body Copy -->
+        <div class="space-y-6 font-serif text-[21px] sm:text-[23.5px] leading-[1.74] text-stone-800">
+          <p id="p1" class="drop-cap"></p>
+          <p id="p2"></p>
+          <p id="p3"></p>
+        </div>
+
+        <!-- Pull Quote / Quiet Promise -->
+        <blockquote class="my-9 pl-5 border-l-2 border-[#9e3528]/65 font-serif italic text-xl sm:text-2xl text-stone-700">
+          <span id="letter-quote">“I don’t want to rush your healing just to soothe my own heart; I only hope your feelings stay steady until our season arrives.”</span>
+        </blockquote>
+
+        <!-- Sign-off -->
+        <div class="pt-6 border-t border-stone-300/75 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p id="letter-signoff" class="font-serif italic text-xl sm:text-2xl text-stone-700">
+              Maligayang Pasko, and waiting with grace,
+            </p>
+            <p id="letter-sender" class="font-serif text-2xl sm:text-3xl font-semibold text-stone-900 mt-1">
+              Your quiet admirer
+            </p>
+          </div>
+          <button
+            id="inline-copy-btn"
+            type="button"
+            class="chrome-ui self-start sm:self-auto px-4 py-2 rounded-full border border-stone-400/60 text-xs uppercase tracking-[0.16em] text-stone-700 hover:bg-stone-900 hover:text-amber-100 transition cursor-pointer"
+          >
+            Copy Share Link
+          </button>
+          <button
+            id="rewrap-gift-btn"
+            type="button"
+            class="chrome-ui self-start sm:self-auto px-4 py-2 rounded-full border border-stone-300 text-xs uppercase tracking-[0.16em] text-stone-500 hover:text-stone-900 hover:border-stone-500 transition cursor-pointer"
+          >
+            Wrap Gift Again
+          </button>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- Toast Message Box -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-stone-950/95 text-amber-100 border border-amber-300/40 text-sm shadow-2xl"
+  ></div>
+
+  <!-- Drawer Backdrop -->
+  <div id="drawer-backdrop" class="hidden fixed inset-0 bg-black/65 backdrop-blur-xs z-40"></div>
+
+  <!-- Collapsible Customize & Share Drawer -->
+  <aside
+    id="customize-drawer"
+    aria-label="Customize and share confession letter"
+    class="fixed top-0 right-0 h-full w-full max-w-md bg-[#13111f] border-l border-amber-300/25 text-stone-100 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl"
+  >
+    <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between">
+      <div>
+        <h2 class="font-serif text-2xl text-amber-200">Customize &amp; Share</h2>
+        <p class="text-xs text-stone-400">Saved locally in Chrome or encoded into a shareable URL.</p>
+      </div>
+      <button
+        id="close-drawer-btn"
+        type="button"
+        aria-label="Close drawer"
+        class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/15 flex items-center justify-center cursor-pointer"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-6 py-5 space-y-4 text-sm">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label class="block">
+          <span class="text-xs uppercase tracking-wider text-amber-200/80">Her Name</span>
+          <input
+            id="input-recipient"
+            type="text"
+            class="mt-1.5 w-full rounded-xl bg-white/5 border border-white/15 px-3.5 py-2.5 text-stone-100 focus:outline-none focus:border-amber-300"
+          />
+        </label>
+        <label class="block">
+          <span class="text-xs uppercase tracking-wider text-amber-200/80">Date &amp; Timezone</span>
+          <input
+            id="input-date"
+            type="text"
+            class="mt-1.5 w-full rounded-xl bg-white/5 border border-white/15 px-3.5 py-2.5 text-stone-100 focus:outline-none focus:border-amber-300"
+          />
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label class="block">
+          <span class="text-xs uppercase tracking-wider text-amber-200/80">Location Tag</span>
+          <input
+            id="input-location"
+            type="text"
+            class="mt-1.5 w-full rounded-xl bg-white/5 border border-white/15 px-3.5 py-2.5 text-stone-100 focus:outline-none focus:border-amber-300"
+          />
+        </label>
+        <label class="block">
+          <span class="text-xs uppercase tracking-wider text-amber-200/80">Sky Palette</span>
+          <select
+            id="input-sky"
+            class="mt-1.5 w-full rounded-xl bg-[#1c192b] border border-white/15 px-3.5 py-2.5 text-stone-100 focus:outline-none focus:border-amber-300"
+          >
+            <option value="simbang-dusk">Simbang Gabi Dusk &amp; Gold</option>
+            <option value="iligan-indigo">Iligan Night Indigo</option>
+            <option value="ember-mahogany">Warm Ember &amp; Mahogany</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="block">
+        <span class="text-xs uppercase tracking-wider text-amber-200/80">Opening Line</span>
+        <input
+          id="input-greeting"
+          type="text"
+          class="mt-1.5 w-full rounded-xl bg-white/5 border border-white/15 px-3.5 py-2.5 text-stone-100 focus:outline-none focus:border-amber-300"
+        />
+      </label>
+
+      <label class="block">
+        <span class="text-xs uppercase tracking-wider text-amber-200/80">Paragraph 1 — Loving Her &amp; Timing</span>
+        <textarea
+          id="input-p1"
+          rows="4"
+          class="mt-1.5 w-full rounded-xl bg-white/5 border border-white/15 px-3.5 py-2.5 text-stone-100 leading-relaxed focus:outline-none focus:border-amber-300"
+        ></textarea>
+      </label>
+
+      <label class="block">
+        <span class="text-xs uppercase tracking-wider text-amber-200/80">Paragraph 2 — Past Gifts &amp; Quiet Jealousy</span>
+        <textarea
+          id="input-p2"
+          rows="4"
+          class="mt-1.5 w-full rounded-xl bg-white/5 border border-white/15 px-3.5 py-2.5 text-stone-100 leading-relaxed focus:outline-none focus:border-amber-300"
+        ></textarea>
+      </label>
+
+      <label class="block">
+        <span class="text-xs uppercase tracking-wider text-amber-200/80">Paragraph 3 — Waiting Without Pressure</span>
+        <textarea
+          id="input-p3"
+          rows="4"
+          class="mt-1.5 w-full rounded-xl bg-white/5 border border-white/15 px-3.5 py-2.5 text-stone-100 leading-relaxed focus:outline-none focus:border-amber-300"
+        ></textarea>
+      </label>
+
+      <label class="block">
+        <span class="text-xs uppercase tracking-wider text-amber-200/80">Pull Quote</span>
+        <textarea
+          id="input-quote"
+          rows="2"
+          class="mt-1.5 w-full rounded-xl bg-white/5 border border-white/15 px-3.5 py-2.5 text-stone-100 leading-relaxed focus:outline-none focus:border-amber-300"
+        ></textarea>
+      </label>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <label class="block">
+          <span class="text-xs uppercase tracking-wider text-amber-200/80">Sign-off</span>
+          <input
+            id="input-signoff"
+            type="text"
+            class="mt-1.5 w-full rounded-xl bg-white/5 border border-white/15 px-3.5 py-2.5 text-stone-100 focus:outline-none focus:border-amber-300"
+          />
+        </label>
+        <label class="block">
+          <span class="text-xs uppercase tracking-wider text-amber-200/80">Your Name</span>
+          <input
+            id="input-sender"
+            type="text"
+            class="mt-1.5 w-full rounded-xl bg-white/5 border border-white/15 px-3.5 py-2.5 text-stone-100 focus:outline-none focus:border-amber-300"
+          />
+        </label>
+      </div>
+    </div>
+
+    <div class="px-6 py-4 border-t border-white/10 bg-black/30 space-y-2.5">
+      <div class="grid grid-cols-2 gap-2.5">
+        <button
+          id="save-btn"
+          type="button"
+          class="px-3.5 py-2.5 rounded-xl bg-amber-400 text-stone-950 font-medium hover:bg-amber-300 transition cursor-pointer"
+        >
+          Save Locally
+        </button>
+        <button
+          id="copy-link-btn"
+          type="button"
+          class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-amber-300/35 text-amber-100 font-medium transition cursor-pointer"
+        >
+          Copy Share Link
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button
+          id="drawer-print-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-stone-200 text-xs font-medium transition cursor-pointer"
+        >
+          Print / Save PDF
+        </button>
+        <button
+          id="reset-btn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-rose-500/20 border border-white/10 text-rose-200 text-xs font-medium transition cursor-pointer"
+        >
+          Reset Default
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'anne_parol_confession_pht_v1';
+
+      const DEFAULT_DATA = {
+        recipient: 'Anne',
+        date: 'December 25, 2026',
+        location: 'Iligan City, Happy Christmas',
+        sky: 'simbang-dusk',
+        greeting: 'Anne,',
+        p1:
+          "You already know I’ve loved you since Grade 9—not in the loud way people try to prove, but in the quiet way that stays when the noise dies down. I still picture us walking the roads together under the parols, not asking you for anything tonight, just wanting both of us to be steady before I ever ask for more.",
+        p2:
+          "I won't lie, it still stings a little seeing the things Gornez gets you. It reminds me of what I can't give you yet, and I hate feeling jealous over something I don't even have the right to claim. I keep it to myself because we don't have a label, and the last thing I want is my own insecurities ruining your peace. I'm just human—I wish I had fuller hands to match a fuller heart.",
+        p3:
+          "Don't overthink this tonight. Just have a real, happy Christmas and enjoy every part of it, even if I'm not there. Whatever happens or wherever you end up, I still love all of you, and I'm not going anywhere—still waiting, same heart.",
+        quote:
+          '“I don’t want to rush your healing just to make myself feel better; I just hope things line up for us when the time is right.”',
+        signoff: 'Merry Christmas,',
+        sender: 'Someone who loves you truly, Gabriel',
+      };
+
+      const SKY_THEMES = {
+        'simbang-dusk': { top: '#140f1d', mid: '#1c192b', low: '#0b111c' },
+        'iligan-indigo': { top: '#0c1a2e', mid: '#112238', low: '#070d17' },
+        'ember-mahogany': { top: '#261116', mid: '#1c141d', low: '#0c0d14' },
+      };
+
+      const els = {
+        giftStage: document.getElementById('gift-stage'),
+        openGiftBtn: document.getElementById('open-gift-btn'),
+        giftRecipient: document.getElementById('gift-recipient'),
+        giftTagName: document.getElementById('gift-tag-name'),
+        letterMain: document.getElementById('letter-main'),
+        rewrapGiftBtn: document.getElementById('rewrap-gift-btn'),
+        recipientModeBtn: document.getElementById('recipient-mode-btn'),
+        exitRecipientBtn: document.getElementById('exit-recipient-btn'),
+        openDrawerBtn: document.getElementById('open-drawer-btn'),
+        closeDrawerBtn: document.getElementById('close-drawer-btn'),
+        drawer: document.getElementById('customize-drawer'),
+        backdrop: document.getElementById('drawer-backdrop'),
+        railLocation: document.getElementById('rail-location'),
+        metaRecipient: document.getElementById('meta-recipient'),
+        letterDate: document.getElementById('letter-date'),
+        letterGreeting: document.getElementById('letter-greeting'),
+        p1: document.getElementById('p1'),
+        p2: document.getElementById('p2'),
+        p3: document.getElementById('p3'),
+        letterQuote: document.getElementById('letter-quote'),
+        letterSignoff: document.getElementById('letter-signoff'),
+        letterSender: document.getElementById('letter-sender'),
+        inputRecipient: document.getElementById('input-recipient'),
+        inputDate: document.getElementById('input-date'),
+        inputLocation: document.getElementById('input-location'),
+        inputSky: document.getElementById('input-sky'),
+        inputGreeting: document.getElementById('input-greeting'),
+        inputP1: document.getElementById('input-p1'),
+        inputP2: document.getElementById('input-p2'),
+        inputP3: document.getElementById('input-p3'),
+        inputQuote: document.getElementById('input-quote'),
+        inputSignoff: document.getElementById('input-signoff'),
+        inputSender: document.getElementById('input-sender'),
+        saveBtn: document.getElementById('save-btn'),
+        copyLinkBtn: document.getElementById('copy-link-btn'),
+        inlineCopyBtn: document.getElementById('inline-copy-btn'),
+        resetBtn: document.getElementById('reset-btn'),
+        printBtn: document.getElementById('print-btn'),
+        drawerPrintBtn: document.getElementById('drawer-print-btn'),
+        toast: document.getElementById('toast'),
+      };
+
+      let state = { ...DEFAULT_DATA };
+      let toastTimer = null;
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.add('hidden'), 2600);
+      }
+
+      function encodeHash(data) {
+        try {
+          const bytes = new TextEncoder().encode(JSON.stringify(data));
+          let bin = '';
+          bytes.forEach((b) => { bin += String.fromCharCode(b); });
+          return '#pasko=' + encodeURIComponent(btoa(bin));
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function decodeHash() {
+        try {
+          const h = window.location.hash || '';
+          if (!h.startsWith('#pasko=')) return null;
+          const bin = atob(decodeURIComponent(h.slice('#pasko='.length)));
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return JSON.parse(new TextDecoder().decode(bytes));
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function loadState() {
+        const hashData = decodeHash();
+        if (hashData && typeof hashData === 'object') {
+          state = { ...DEFAULT_DATA, ...hashData };
+          return;
+        }
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) state = { ...DEFAULT_DATA, ...JSON.parse(saved) };
+        } catch (_) {
+          state = { ...DEFAULT_DATA };
+        }
+      }
+
+      function applySky(skyKey) {
+        const t = SKY_THEMES[skyKey] || SKY_THEMES['simbang-dusk'];
+        document.documentElement.style.setProperty('--sky-top', t.top);
+        document.documentElement.style.setProperty('--sky-mid', t.mid);
+        document.documentElement.style.setProperty('--sky-low', t.low);
+      }
+
+      function render() {
+        const name = (state.recipient || 'Anne').trim();
+        els.giftRecipient.textContent = name;
+        els.giftTagName.textContent = name;
+        els.metaRecipient.textContent = name;
+        els.railLocation.textContent = state.location || 'Iligan City, Happy Christmas';
+        els.letterDate.textContent = state.date || 'December 25, 2026';
+        els.letterGreeting.textContent = state.greeting || `${name},`;
+        els.p1.textContent = state.p1 || '';
+        els.p2.textContent = state.p2 || '';
+        els.p3.textContent = state.p3 || '';
+        els.letterQuote.textContent = state.quote || '';
+        els.letterSignoff.textContent = state.signoff || '';
+        els.letterSender.textContent = (state.sender || '').trim() || '—';
+        applySky(state.sky);
+      }
+
+      function syncInputs() {
+        els.inputRecipient.value = state.recipient;
+        els.inputDate.value = state.date;
+        els.inputLocation.value = state.location;
+        els.inputSky.value = state.sky in SKY_THEMES ? state.sky : 'simbang-dusk';
+        els.inputGreeting.value = state.greeting;
+        els.inputP1.value = state.p1;
+        els.inputP2.value = state.p2;
+        els.inputP3.value = state.p3;
+        els.inputQuote.value = state.quote;
+        els.inputSignoff.value = state.signoff;
+        els.inputSender.value = state.sender;
+      }
+
+      function syncStateFromInputs() {
+        state = {
+          recipient: els.inputRecipient.value,
+          date: els.inputDate.value,
+          location: els.inputLocation.value,
+          sky: els.inputSky.value,
+          greeting: els.inputGreeting.value,
+          p1: els.inputP1.value,
+          p2: els.inputP2.value,
+          p3: els.inputP3.value,
+          quote: els.inputQuote.value,
+          signoff: els.inputSignoff.value,
+          sender: els.inputSender.value,
+        };
+        render();
+      }
+
+      function openDrawer() {
+        syncInputs();
+        els.backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => els.drawer.classList.remove('translate-x-full'));
+      }
+
+      function closeDrawer() {
+        els.drawer.classList.add('translate-x-full');
+        setTimeout(() => els.backdrop.classList.add('hidden'), 280);
+      }
+
+      function setRecipientMode(enabled) {
+        document.body.classList.toggle('recipient-mode', enabled);
+        els.exitRecipientBtn.classList.toggle('hidden', !enabled);
+        showToast(enabled ? 'Recipient View enabled.' : 'Editing controls restored.');
+      }
+
+      // Warm spark burst when gift lid pops off
+      function spawnGiftBurst(originEl) {
+        const rect = originEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const colors = ['#f5b95b', '#fde68a', '#e86f68', '#ffffff', '#fbbf24'];
+
+        for (let i = 0; i < 24; i++) {
+          const spark = document.createElement('span');
+          spark.className = 'gift-burst-particle';
+          const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.25;
+          const dist = 75 + Math.random() * 125;
+          spark.style.left = `${cx}px`;
+          spark.style.top = `${cy}px`;
+          spark.style.backgroundColor = colors[i % colors.length];
+          spark.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+          spark.style.setProperty('--dy', `${Math.sin(angle) * dist - 35}px`);
+          document.body.appendChild(spark);
+          setTimeout(() => spark.remove(), 1000);
+        }
+      }
+
+      function unwrapGift() {
+        if (els.giftStage.classList.contains('gift-opened')) return;
+        els.giftStage.classList.add('gift-opened');
+        spawnGiftBurst(els.openGiftBtn);
+        setTimeout(() => {
+          els.giftStage.classList.add('hidden');
+          els.letterMain.classList.remove('hidden');
+          requestAnimationFrame(() => {
+            els.letterMain.classList.add('is-revealed');
+          });
+        }, 680);
+      }
+
+      function rewrapGift() {
+        els.letterMain.classList.remove('is-revealed');
+        setTimeout(() => {
+          els.letterMain.classList.add('hidden');
+          els.giftStage.classList.remove('hidden', 'gift-opened');
+        }, 320);
+      }
+
+      function copyShareLink() {
+        const hash = encodeHash(state);
+        const url = `${window.location.origin}${window.location.pathname}${hash}`;
+        if (hash) window.history.replaceState(null, '', hash);
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(url).catch(() => {});
+        }
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Shareable link copied for Anne.');
+        } catch (_) {
+          showToast('Copy the link from Chrome’s address bar.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Drifting lantern embers & soft snow
+      function initEmbers() {
+        const canvas = document.getElementById('ember-canvas');
+        const ctx = canvas.getContext('2d');
+        let w = 0;
+        let h = 0;
+        let particles = [];
+
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = window.innerWidth;
+          h = window.innerHeight;
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const count = Math.min(68, Math.max(24, Math.floor(w / 24)));
+          particles = Array.from({ length: count }, (_, i) => ({
+            isEmber: i % 3 === 0,
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 1 + Math.random() * 2.1,
+            vy: i % 3 === 0 ? -(0.25 + Math.random() * 0.55) : 0.35 + Math.random() * 0.65,
+            vx: (Math.random() - 0.5) * 0.35,
+            alpha: 0.2 + Math.random() * 0.5,
+          }));
+        }
+
+        function loop() {
+          ctx.clearRect(0, 0, w, h);
+          for (const p of particles) {
+            p.y += p.vy;
+            p.x += p.vx + Math.sin(p.y * 0.01) * 0.2;
+            if (p.y < -10) p.y = h + 10;
+            if (p.y > h + 10) p.y = -10;
+            if (p.x < -10) p.x = w + 10;
+            if (p.x > w + 10) p.x = -10;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.isEmber
+              ? `rgba(245, 185, 91, ${p.alpha})`
+              : `rgba(248, 244, 236, ${p.alpha * 0.75})`;
+            ctx.fill();
+          }
+          requestAnimationFrame(loop);
+        }
+
+        resize();
+        window.addEventListener('resize', resize);
+        requestAnimationFrame(loop);
+      }
+
+      // Event wiring
+      els.openGiftBtn.addEventListener('click', unwrapGift);
+      els.rewrapGiftBtn.addEventListener('click', rewrapGift);
+      els.openDrawerBtn.addEventListener('click', openDrawer);
+      els.closeDrawerBtn.addEventListener('click', closeDrawer);
+      els.backdrop.addEventListener('click', closeDrawer);
+      els.recipientModeBtn.addEventListener('click', () => setRecipientMode(true));
+      els.exitRecipientBtn.addEventListener('click', () => setRecipientMode(false));
+
+      // Boot
+      loadState();
+      syncInputs();
+      render();
+      initEmbers();
+    })();
+  </script>
+</body>
+</html>
